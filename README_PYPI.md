@@ -6,9 +6,52 @@ This plugin allows you to use [Certbot](https://certbot.eff.org/) with the [Tech
 
 ## Installation
 
+### Standard Installation
+
 ```bash
 pip install certbot-dns-technitium
 ```
+
+### Debian/Ubuntu (PEP 668)
+
+On newer Debian/Ubuntu systems, Python environments are protected to prevent conflicts with system packages. Choose the installation method based on how Certbot is installed:
+
+**Option 1: Virtual Environment (Recommended for all cases)**
+
+Use this if you want a clean, isolated installation or if you're installing Certbot yourself:
+
+```bash
+python3 -m venv /opt/certbot-dns-technitium
+source /opt/certbot-dns-technitium/bin/activate
+pip install --upgrade pip
+pip install certbot certbot-dns-technitium
+```
+
+Then use Certbot from the virtual environment:
+
+```bash
+/opt/certbot-dns-technitium/bin/certbot certonly \
+  --authenticator dns-technitium \
+  --dns-technitium-credentials /etc/letsencrypt/technitium.ini \
+  -d example.com
+```
+
+**Why use this:** Keeps all dependencies isolated, avoids system package conflicts, and works reliably across different system configurations.
+
+**Option 2: System-wide Installation**
+
+Use this only if Certbot is already installed system-wide (via `apt install certbot`) and you want to add the plugin to the same environment:
+
+```bash
+pip install certbot-dns-technitium --break-system-packages
+```
+
+**Why use this:** Quick installation when Certbot is already system-installed. Note: This bypasses system package protection, so use with caution.
+
+**Which to choose?**
+
+- **New setup or unsure?** → Use Option 1 (Virtual Environment)
+- **Certbot already installed via apt?** → Use Option 2 (System-wide)
 
 ## Prerequisites
 
@@ -92,7 +135,7 @@ certbot renew --dry-run
 ### API URL
 
 - Default: `http://localhost:5380` (for local HTTP connections)
-- For remote servers: `http://your-server-ip:53443` or `https://your-server:53443`
+- For remote servers: `http://your-server-ip:5380` or `https://your-server:53443`
 - For HTTPS: `https://your-server:53443` (recommended for remote servers)
 
 ## Troubleshooting
