@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "certbot-dns-technitium"
-version = "0.1.1"
+version = "0.1.2"
 description = "Certbot plugin for obtaining SSL/TLS certificates using Technitium DNS Server DNS-01 challenges"
 readme = "README_PYPI.md"
 requires-python = ">=3.7"
